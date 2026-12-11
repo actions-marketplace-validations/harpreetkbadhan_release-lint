@@ -111,7 +111,7 @@ release-lint 0.3.2 · release-lint-demo.aab · Android · com.example.releaselin
 
 | Rule | Severity | What |
 |---|---|---|
-| `secret/*` | error | Stripe secret keys, AWS keys, private keys, OpenAI and Anthropic keys, GitHub and Slack tokens, Slack webhooks, SendGrid keys, Supabase `service_role` keys, Supabase `sb_secret_` keys, Google OAuth client secrets, Mapbox secret tokens, Shopify tokens, Hugging Face tokens, Square access tokens, Sentry auth tokens, Groq API keys, Perplexity API keys, PostHog personal and project secret keys, in the JS bundle and the Expo config (`extra`) |
+| `secret/*` | error | Stripe secret keys, AWS keys, private keys, OpenAI and Anthropic keys, GitHub and Slack tokens, Slack webhooks, SendGrid keys, Supabase `service_role` keys, Supabase `sb_secret_` keys, Google OAuth client secrets, Mapbox secret tokens, Shopify tokens, Hugging Face tokens, Square access tokens, Sentry auth tokens, Groq API keys, Perplexity API keys, PostHog personal and project secret keys, Discord webhook URLs, npm access tokens, Notion integration tokens, Twilio API keys, Replicate API tokens, Resend API keys, Brevo API keys, in the JS bundle and the Expo config (`extra`) |
 | `secret/stripe-test-secret-key` | warning | A Stripe test secret key |
 | `secret/google-api-key` | info | Google / Firebase API keys: public by design, but should be restricted |
 | `host/*` | warning (error in Expo config) | `localhost`, `10.0.2.2`, private network addresses, ngrok and other tunnels, `.local` / `.test` domains, and staging / dev hosts |
@@ -131,6 +131,13 @@ Secrets are masked in every output, and URLs are shown without credentials or qu
 keep in CI logs. Keys that are public by design (Stripe
 `pk_`, Supabase anon keys, Supabase publishable keys (`sb_publishable_`), Sentry DSNs, RevenueCat public SDK keys, Mapbox `pk.` tokens, Square application IDs (`sq0idp-`), PostHog project tokens (`phc_`)) are never reported. Known SDK sandbox hosts (Apple
 receipt validation, PayPal, Plaid, …) are not reported either.
+
+## Tested on real apps
+
+release-lint was run on 39 public release builds of 31 open-source apps (React Native, Expo, Flutter and native
+Android). Every finding was checked against the app's source code with AI assistance, with the reason written down:
+it found 6 real release mistakes, and 77% of findings with a clear answer were read correctly. The run also found
+bugs in release-lint itself, fixed since. Results, method and scripts: [benchmark/](benchmark/).
 
 ## Usage
 

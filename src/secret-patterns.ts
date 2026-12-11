@@ -110,6 +110,13 @@ export const SECRET_PATTERNS: readonly SecretPattern[] = [
   { id: 'secret/groq-api-key', severity: 'error', pattern: /(?<![\w-])gsk_[A-Za-z0-9]{52}(?![\w-])/g, message: 'Groq API key', fix: `Groq API keys let anyone run models on your bill: ${MOVE_TO_SERVER}` },
   { id: 'secret/perplexity-api-key', severity: 'error', pattern: /(?<![\w-])pplx-[A-Za-z0-9]{48}(?![\w-])/g, message: 'Perplexity API key', fix: `Perplexity API keys let anyone use your API credits: ${MOVE_TO_SERVER}` },
   { id: 'secret/posthog-api-key', severity: 'error', pattern: /(?<![\w-])ph[xs]_[A-Za-z0-9_]{30,100}(?![\w-])/g, message: 'PostHog personal or project secret API key', fix: `PostHog personal and project secret keys can read and delete your analytics data. The app only needs the project token (phc_): ${MOVE_TO_SERVER}` },
+  { id: 'secret/discord-webhook', severity: 'error', pattern: /(?<![\w-])https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\/[0-9]{17,20}\/[\w-]{60,80}(?![\w-])/g, message: 'Discord webhook URL', fix: `Anyone can post to your Discord channel with it: ${MOVE_TO_SERVER}` },
+  { id: 'secret/npm-token', severity: 'error', pattern: /(?<![\w-])npm_[A-Za-z0-9]{36}(?![\w-])/g, message: 'npm access token', fix: `An npm token lets anyone publish packages as you: ${MOVE_TO_SERVER}` },
+  { id: 'secret/notion-token', severity: 'error', pattern: /(?<![\w-])ntn_[0-9]{11}[A-Za-z0-9]{35}(?![\w-])/g, message: 'Notion integration token', fix: `A Notion token lets anyone read and edit the pages shared with it: ${MOVE_TO_SERVER}` },
+  { id: 'secret/twilio-api-key', severity: 'error', pattern: /(?<![\w+/-])SK[0-9a-fA-F]{32}(?![\w+/=-])/g, message: 'Twilio API key', fix: `Twilio API keys let anyone send SMS on your bill: ${MOVE_TO_SERVER}` },
+  { id: 'secret/replicate-api-token', severity: 'error', pattern: /(?<![\w-])r8_[0-9A-Za-z_-]{37}(?![\w-])/g, message: 'Replicate API token', fix: `Replicate tokens let anyone run models on your account: ${MOVE_TO_SERVER}` },
+  { id: 'secret/resend-api-key', severity: 'error', pattern: /(?<![\w-])re_[1-9A-HJ-NP-Za-km-z]{8}_[1-9A-HJ-NP-Za-km-z]{24}(?![\w-])/g, message: 'Resend API key', fix: `A Resend key lets anyone send email from your domain: ${MOVE_TO_SERVER}` },
+  { id: 'secret/brevo-api-key', severity: 'error', pattern: /(?<![\w-])xkeysib-[a-f0-9]{64}-[A-Za-z0-9]{16}(?![\w-])/g, message: 'Brevo API key', fix: `A Brevo key lets anyone send from your account and read your contacts: ${MOVE_TO_SERVER}` },
   // ↑ Add new patterns here, above this line.
 ];
 // Public by design, never reported: Stripe publishable keys (pk_), Supabase anon keys, Supabase publishable keys (sb_publishable_),
