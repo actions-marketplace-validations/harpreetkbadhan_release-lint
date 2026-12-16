@@ -111,11 +111,13 @@ release-lint 0.3.2 · release-lint-demo.aab · Android · com.example.releaselin
 
 | Rule | Severity | What |
 |---|---|---|
-| `secret/*` | error | Stripe secret keys, AWS keys, private keys, OpenAI and Anthropic keys, GitHub and Slack tokens, Slack webhooks, SendGrid keys, Supabase `service_role` keys, Supabase `sb_secret_` keys, Google OAuth client secrets, Mapbox secret tokens, Shopify tokens, Hugging Face tokens, Square access tokens, Sentry auth tokens, Groq API keys, Perplexity API keys, PostHog personal and project secret keys, Discord webhook URLs, npm access tokens, Notion integration tokens, Twilio API keys, Replicate API tokens, Resend API keys, Brevo API keys, in the JS bundle and the Expo config (`extra`) |
+| `secret/*` | error | Stripe secret keys, AWS keys, private keys, OpenAI and Anthropic keys, GitHub and Slack tokens, Slack webhooks, SendGrid keys, Supabase `service_role` keys, Supabase `sb_secret_` keys, Google OAuth client secrets, Mapbox secret tokens, Shopify tokens, Hugging Face tokens, Square access tokens, Sentry auth tokens, Groq API keys, Perplexity API keys, PostHog personal and project secret keys, Discord webhook URLs, npm access tokens, Notion integration tokens, Twilio API keys, Replicate API tokens, Resend API keys, Brevo API keys, Airtable personal access tokens, in the JS bundle and the Expo config (`extra`) |
 | `secret/stripe-test-secret-key` | warning | A Stripe test secret key |
 | `secret/google-api-key` | info | Google / Firebase API keys: public by design, but should be restricted |
 | `host/*` | warning (error in Expo config) | `localhost`, `10.0.2.2`, private network addresses, ngrok and other tunnels, `.local` / `.test` domains, and staging / dev hosts |
 | `deeplink/non-production-host` | error | Staging, dev, localhost or private hosts in the **signed** iOS associated domains or Android intent filters |
+| `permission/empty-usage-description` | warning | An iOS NS*UsageDescription in Info.plist that is empty |
+| `permission/placeholder-usage-description` | warning | An iOS NS*UsageDescription that is a placeholder: an unresolved $(...) variable, a TODO, lorem ipsum, or a bare 'Allow ... to access your ...' with no reason |
 | `updates/non-production-channel` | error | An Expo app built to get over-the-air updates (EAS Update) from a `preview`, `staging`, `development`, `beta`, … channel: tester updates would reach your users |
 | `debug/debuggable` | error | Android `android:debuggable`, or a development-signed iOS build (`get-task-allow`) |
 | `debug/dev-bundle` | error | A development JavaScript bundle (`__DEV__` is true) |
@@ -198,6 +200,19 @@ steps:
       sarif_file: release-lint.sarif
 ```
 
+**GitLab CI**, as a job after the build job (the build job must pass the .aab along as an artifact):
+
+```yaml
+release-lint:
+  stage: test
+  image: node:24
+  needs: [build]
+  script:
+    - npx app-release-lint@0 path/to/app.aab
+```
+
+The job fails when release-lint exits with 1, that is when a finding is at or above `--fail-on` (error by default).
+
 **Any other CI:** `npx app-release-lint@0 path/to/app.aab`. Exit code 1 fails the step.
 
 **EAS Build:** a build hook in `package.json` runs it on the build worker after every successful Android build (the path
@@ -212,6 +227,18 @@ assumes the default `bundleRelease` Gradle command):
 ```
 
 For a local build: `eas build --local --platform ios --profile production --output app.ipa && npx app-release-lint app.ipa`.
+
+**Bitrise**, as a Script step after the build step (`$BITRISE_AAB_PATH` / `$BITRISE_IPA_PATH` hold the build):
+
+```yaml
+- script:
+    title: Lint the release build
+    inputs:
+    - content: |-
+        npx app-release-lint@0 "${BITRISE_AAB_PATH:-$BITRISE_IPA_PATH}"
+```
+
+The step fails the build when release-lint exits with 1, that is when a finding is at or above `--fail-on` (error by default).
 
 ### Config file
 
@@ -327,7 +354,7 @@ narrower job: a few seconds, no setup, in any CI step, and a short list of relea
 
 - Android hosts written as resource references (`@string/…`) are reported but not resolved yet.
 - Native code (`classes.dex`, the iOS executable's strings) is not scanned for secrets: SDKs make that too noisy.
-- Permission checks and online validation of `apple-app-site-association` / `assetlinks.json` are planned.
+- Permission checks are limited to placeholder or empty iOS usage descriptions; online validation of `apple-app-site-association` / `assetlinks.json` is planned.
 
 ---
 

@@ -52,6 +52,7 @@ const CASES: Case[] = [
   { rule: 'secret/replicate-api-token', finds: 'r8' + '_' + 'a'.repeat(37), ignores: 'r8' + '_' + 'a'.repeat(20) },
   { rule: 'secret/resend-api-key', finds: 're' + '_' + 'a'.repeat(8) + '_' + 'b'.repeat(24), ignores: 're' + '_' + 'a'.repeat(8) },
   { rule: 'secret/brevo-api-key', finds: 'xkeysib' + '-' + 'a'.repeat(64) + '-' + 'b'.repeat(16), ignores: 'xkeysib' + '-' + 'a'.repeat(20) },
+  { rule: 'secret/airtable-token', finds: 'pat' + 'A'.repeat(14) + '.' + 'a'.repeat(64), ignores: 'pat' + 'A'.repeat(14) },
 ];
 
 const app = (strings: string[]): AppModel => ({
