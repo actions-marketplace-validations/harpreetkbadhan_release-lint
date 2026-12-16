@@ -226,6 +226,18 @@ assumes the default `bundleRelease` Gradle command):
 
 For a local build: `eas build --local --platform ios --profile production --output app.ipa && npx app-release-lint app.ipa`.
 
+**Bitrise**, as a Script step after the build step (`$BITRISE_AAB_PATH` / `$BITRISE_IPA_PATH` hold the build):
+
+```yaml
+- script:
+    title: Lint the release build
+    inputs:
+    - content: |-
+        npx app-release-lint@0 "${BITRISE_AAB_PATH:-$BITRISE_IPA_PATH}"
+```
+
+The step fails the build when release-lint exits with 1, that is when a finding is at or above `--fail-on` (error by default).
+
 ### Config file
 
 `release-lint.config.json` in the working directory:
