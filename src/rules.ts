@@ -170,8 +170,6 @@ function hostRules(texts: Text[], { allowHosts }: RuleOptions): Finding[] {
   });
 }
 
-// ---------------------------------------------------------------- deep links
-
 // ---------------------------------------------------------------- permission usage descriptions
 
 /** A usage description that gives the user nothing to go on: an unresolved build variable, an Xcode placeholder, a TODO, or a bare 'Allow X to access your Y' with no reason. */
@@ -220,6 +218,8 @@ function permissionUsageRules(app: AppModel): Finding[] {
   }
   return findings;
 }
+
+// ---------------------------------------------------------------- deep links
 
 function deepLinkRules(app: AppModel, { allowHosts }: RuleOptions): Finding[] {
   return app.deepLinks.flatMap(({ host, kind, file }): Finding[] => {
