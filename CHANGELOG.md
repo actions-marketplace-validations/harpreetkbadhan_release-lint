@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+- New rules `permission/empty-usage-description` and `permission/placeholder-usage-description` (warning): an iOS
+  `NS…UsageDescription` in Info.plist that is empty, an unresolved `$(…)` variable, a TODO, lorem ipsum, or a bare
+  "Allow … to access your …" with no reason. iOS shows that text in the permission prompt, and App Review rejects
+  vague ones. Thanks [@tarekooooooo](https://github.com/tarekooooooo) (#56), closing #42.
+- New rule `secret/airtable-token`: Airtable personal access tokens (`pat…`), which let anyone read and change your
+  bases. Thanks [@tarekooooooo](https://github.com/tarekooooooo) (#51), closing good first issue #36.
+- `npm publish` no longer warns about the `bin` path. Thanks [@tarekooooooo](https://github.com/tarekooooooo) (#54), closing #39.
+- README: CI examples for GitLab CI and Bitrise. Thanks [@tarekooooooo](https://github.com/tarekooooooo) (#53, #59), for #40.
+
 ## 0.3.10
 
 - New rule `secret/discord-webhook`: Discord webhook URLs, which let anyone post to your channel. Thanks

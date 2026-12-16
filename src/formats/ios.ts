@@ -88,7 +88,6 @@ function atsExceptions(ats: PlistValue | undefined, file: string): NetworkExcept
   });
 }
 
-/** `applinks:example.com?mode=developer` → `{ kind: 'applinks', host: 'example.com' }`. */
 /** Every NS*UsageDescription entry in Info.plist, in plist order. */
 function usageDescriptions(info: PlistDict, file: string): PermissionUsageDescription[] {
   return Object.entries(info).flatMap(([key, value]): PermissionUsageDescription[] =>
@@ -96,6 +95,7 @@ function usageDescriptions(info: PlistDict, file: string): PermissionUsageDescri
   );
 }
 
+/** `applinks:example.com?mode=developer` → `{ kind: 'applinks', host: 'example.com' }`. */
 function associatedDomains(entitlements: PlistDict, file: string): DeepLink[] {
   const domains = entitlements[ASSOCIATED_DOMAINS];
   if (!Array.isArray(domains)) {
